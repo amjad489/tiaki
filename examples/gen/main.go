@@ -82,8 +82,11 @@ func writeFile(path string, write func(*os.File) error) {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	defer fp.Close()
 	if err := write(fp); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	if err := fp.Close(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

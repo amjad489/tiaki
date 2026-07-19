@@ -1,7 +1,7 @@
-# Binaries
+# Binaries (anchored to repo root so cmd/tiaki/ source is NOT ignored)
 /bin/
 /dist/
-tiaki
+/tiaki
 *.exe
 
 # Test / coverage artifacts

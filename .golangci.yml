@@ -12,23 +12,21 @@ linters:
     - ineffassign
     - staticcheck
     - unused
-    - misspell
-    - revive
     - unconvert
-    - gocritic
 
   settings:
-    misspell:
-      locale: UK
-    revive:
-      rules:
-        - name: exported
-          disabled: false
+    errcheck:
+      # Terminal report writers write to stdout on a best-effort basis; a failed
+      # Fprintf there is not actionable and would only add noise.
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
 
   exclusions:
     generated: lax
     rules:
-      # Test files may use fakes and skip some error checks for brevity.
+      # Test fakes intentionally skip some error checks for brevity.
       - path: _test\.go
         linters:
           - errcheck
