@@ -1,0 +1,220 @@
+{
+  "tool": "tiaki",
+  "version": "0.1.0",
+  "assessment_type": "readiness assessment",
+  "catalog_version": "nzism-psr-map-0.1.0",
+  "account_id": "000000000000",
+  "region": "ap-southeast-2",
+  "generated_at": "2026-07-19T09:00:00Z",
+  "summary": {
+    "total": 7,
+    "passed": 2,
+    "failed": 4,
+    "warnings": 0,
+    "errors": 1,
+    "info": 0,
+    "critical_failures": 1,
+    "high_failures": 2,
+    "medium_failures": 1,
+    "low_failures": 0
+  },
+  "findings": [
+    {
+      "check_id": "iam-root-mfa",
+      "title": "Root account has MFA enabled",
+      "category": "Identity & Access Management",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource": "account:000000000000",
+      "region": "ap-southeast-2",
+      "evidence": "IAM account summary reports AccountMFAEnabled=0 — no MFA device is registered on the root user.",
+      "remediation": "Sign in as root and register a hardware or virtual MFA device.",
+      "controls": [
+        {
+          "framework": "NZISM",
+          "id": "NZISM-16.6",
+          "title": "Multi-factor Authentication",
+          "section": "Chapter 16 — Access Control and Passwords",
+          "url": "https://nzism.gcsb.govt.nz/ism-document/"
+        },
+        {
+          "framework": "PSR",
+          "id": "PSR-INFOSEC-4",
+          "title": "Manage access to information and systems",
+          "section": "INFOSEC — Information security",
+          "url": "https://www.protectivesecurity.govt.nz/policy/information-security"
+        }
+      ],
+      "limitation": "Detects only whether an MFA device is registered on the root user; it cannot verify the device is held securely."
+    },
+    {
+      "check_id": "ec2-sg-open-sensitive-ports",
+      "title": "Security groups do not expose sensitive ports",
+      "category": "Network Security",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource": "security-group:sg-0abc123def",
+      "region": "ap-southeast-2",
+      "evidence": "Security group sg-0abc123def exposes [SSH/22] to 0.0.0.0/0 or ::/0.",
+      "remediation": "Restrict the ingress rule to specific trusted CIDRs, or front the service with a bastion / VPN.",
+      "controls": [
+        {
+          "framework": "NZISM",
+          "id": "NZISM-18.4",
+          "title": "Network Perimeter and Gateway Controls",
+          "section": "Chapter 18 — Network Security",
+          "url": "https://nzism.gcsb.govt.nz/ism-document/"
+        },
+        {
+          "framework": "PSR",
+          "id": "PSR-INFOSEC-2",
+          "title": "Design your information security",
+          "section": "INFOSEC — Information security",
+          "url": "https://www.protectivesecurity.govt.nz/policy/information-security"
+        }
+      ],
+      "limitation": "Inspects security-group rules only; it cannot determine whether an instance is actually reachable."
+    },
+    {
+      "check_id": "s3-public-access-block",
+      "title": "S3 buckets block public access",
+      "category": "Storage & Encryption",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource": "s3://synthetic-public-assets",
+      "region": "ap-southeast-2",
+      "evidence": "No Public Access Block configuration is set on the bucket.",
+      "remediation": "Enable all four Block Public Access settings on the bucket or at the account level.",
+      "controls": [
+        {
+          "framework": "NZISM",
+          "id": "NZISM-18.1",
+          "title": "Network Security and Segmentation",
+          "section": "Chapter 18 — Network Security",
+          "url": "https://nzism.gcsb.govt.nz/ism-document/"
+        },
+        {
+          "framework": "PSR",
+          "id": "PSR-INFOSEC-1",
+          "title": "Understand what you need to protect",
+          "section": "INFOSEC — Information security",
+          "url": "https://www.protectivesecurity.govt.nz/policy/information-security"
+        }
+      ],
+      "limitation": "Evaluates the bucket-level Public Access Block only; it does not resolve effective exposure via policies/ACLs together."
+    },
+    {
+      "check_id": "iam-access-key-age",
+      "title": "IAM access keys are rotated within policy",
+      "category": "Identity & Access Management",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource": "iam-access-key:AKIAEXAMPLE (user ci-deployer)",
+      "region": "ap-southeast-2",
+      "evidence": "Active access key is 214 days old (threshold 90).",
+      "remediation": "Rotate the key: create a new key, update consumers, then deactivate and delete the old key.",
+      "controls": [
+        {
+          "framework": "NZISM",
+          "id": "NZISM-16.1",
+          "title": "Identification, Authentication and Passwords",
+          "section": "Chapter 16 — Access Control and Passwords",
+          "url": "https://nzism.gcsb.govt.nz/ism-document/"
+        },
+        {
+          "framework": "PSR",
+          "id": "PSR-INFOSEC-4",
+          "title": "Manage access to information and systems",
+          "section": "INFOSEC — Information security",
+          "url": "https://www.protectivesecurity.govt.nz/policy/information-security"
+        }
+      ],
+      "limitation": "Flags active keys older than 90 days by creation date only; it does not evaluate last-used time."
+    },
+    {
+      "check_id": "guardduty-enabled",
+      "title": "GuardDuty threat detection is enabled",
+      "category": "Logging & Threat Detection",
+      "severity": "MEDIUM",
+      "status": "ERROR",
+      "resource": "account:000000000000 (ap-southeast-2)",
+      "region": "ap-southeast-2",
+      "evidence": "Access denied calling the AWS API — the scanning role is missing a required read-only permission.",
+      "remediation": "Grant the read-only permission listed in docs/iam-policy.json to the scanning role, then re-run.",
+      "controls": [
+        {
+          "framework": "NZISM",
+          "id": "NZISM-23.1",
+          "title": "Event Logging and Auditing",
+          "section": "Chapter 23 — Monitoring and Audit",
+          "url": "https://nzism.gcsb.govt.nz/ism-document/"
+        },
+        {
+          "framework": "PSR",
+          "id": "PSR-GOV-5",
+          "title": "Assurance and continuous improvement",
+          "section": "GOVSEC — Security governance",
+          "url": "https://www.protectivesecurity.govt.nz/about/framework"
+        }
+      ],
+      "limitation": "An errored check has NOT been assessed. It is neither a pass nor a fail; the control state is unknown."
+    },
+    {
+      "check_id": "cloudtrail-multi-region",
+      "title": "A multi-region CloudTrail trail is logging",
+      "category": "Logging & Threat Detection",
+      "severity": "HIGH",
+      "status": "PASS",
+      "resource": "arn:aws:cloudtrail:ap-southeast-2:000000000000:trail/org-trail",
+      "region": "ap-southeast-2",
+      "evidence": "A multi-region trail is present and actively logging.",
+      "remediation": "No action required. Enable log file integrity validation if not already on.",
+      "controls": [
+        {
+          "framework": "NZISM",
+          "id": "NZISM-23.1",
+          "title": "Event Logging and Auditing",
+          "section": "Chapter 23 — Monitoring and Audit",
+          "url": "https://nzism.gcsb.govt.nz/ism-document/"
+        },
+        {
+          "framework": "PSR",
+          "id": "PSR-INFOSEC-2",
+          "title": "Design your information security",
+          "section": "INFOSEC — Information security",
+          "url": "https://www.protectivesecurity.govt.nz/policy/information-security"
+        }
+      ],
+      "limitation": "Confirms a multi-region trail exists and is logging; it does not verify central delivery or data-event coverage."
+    },
+    {
+      "check_id": "s3-default-encryption",
+      "title": "S3 buckets have default encryption enabled",
+      "category": "Storage & Encryption",
+      "severity": "MEDIUM",
+      "status": "PASS",
+      "resource": "s3://synthetic-app-data",
+      "region": "ap-southeast-2",
+      "evidence": "A default server-side encryption rule is configured on the bucket.",
+      "remediation": "No action required. Consider SSE-KMS with a customer-managed key for classified data.",
+      "controls": [
+        {
+          "framework": "NZISM",
+          "id": "NZISM-17.1",
+          "title": "Cryptographic Fundamentals",
+          "section": "Chapter 17 — Cryptography",
+          "url": "https://nzism.gcsb.govt.nz/ism-document/"
+        },
+        {
+          "framework": "PSR",
+          "id": "PSR-INFOSEC-2",
+          "title": "Design your information security",
+          "section": "INFOSEC — Information security",
+          "url": "https://www.protectivesecurity.govt.nz/policy/information-security"
+        }
+      ],
+      "limitation": "Confirms a default encryption rule exists; it does not assess key strength or per-object overrides."
+    }
+  ],
+  "disclaimer": "This is an AUTOMATED TECHNICAL READINESS ASSESSMENT for selected NZISM and PSR information-security controls. It is NOT a compliance certification. Automated checks cannot verify policies, staff practices, data classification, physical security, or legal compliance. Control mappings are indicative and versioned; interpret findings with a qualified assessor."
+}

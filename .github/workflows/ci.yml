@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test & vet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+      - name: Verify modules
+        run: go mod verify
+      - name: go vet
+        run: go vet ./...
+      - name: gofmt check
+        run: test -z "$(gofmt -s -l . | tee /dev/stderr)"
+      - name: Test (race + coverage)
+        run: go test -race -coverprofile=coverage.out ./...
+      - name: Validate control mappings
+        run: go run ./cmd/tiaki controls --validate
+      - name: Build
+        run: go build -trimpath ./...
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v7
+        with:
+          version: v2.1
+
+  security:
+    name: Security scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+      - name: govulncheck (known vulnerabilities)
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          govulncheck ./...
+      - name: gosec (static security analysis)
+        uses: securego/gosec@master
+        with:
+          # G104: unchecked errors on terminal Fprintf writers (best-effort output).
+          # G304: file paths come from explicit CLI flags, by design.
+          args: -exclude=G104,G304 ./...

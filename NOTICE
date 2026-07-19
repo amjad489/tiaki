@@ -1,0 +1,16 @@
+Tiaki — AWS technical readiness scanner for selected NZISM/PSR controls
+Copyright 2026 The Tiaki Authors
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this project except in compliance with the License. You may obtain a copy of the
+License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Tiaki is an independent open-source project. It is NOT affiliated with, endorsed
+by, or an official product of the New Zealand Government, the Government
+Communications Security Bureau (GCSB), or the Protective Security Requirements
+(PSR) programme. "NZISM" and "PSR" refer to publicly published frameworks and are
+used descriptively to indicate the source of the control expectations Tiaki maps to.
+
+Tiaki produces a technical readiness assessment, not a compliance certification.

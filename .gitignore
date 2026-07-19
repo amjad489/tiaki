@@ -1,0 +1,21 @@
+# Binaries
+/bin/
+/dist/
+tiaki
+*.exe
+
+# Test / coverage artifacts
+*.out
+coverage.*
+
+# Local report output (never commit real environment reports)
+/report.json
+/report.html
+*.report.json
+*.report.html
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiaki readiness assessment — 000000000000</title>
+<style>
+  :root { color-scheme: light dark;
+    --bg:#f7f8fa; --card:#fff; --fg:#1a1d24; --muted:#5b6472; --border:#e2e6ec;
+    --pass:#1a7f4b; --fail:#c02626; --warn:#b06a00; --error:#7a3fb0; --info:#0b6ea8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1218; --card:#171b22; --fg:#e6e9ef; --muted:#9aa4b2; --border:#262c36;
+      --pass:#41c98a; --fail:#ff6b6b; --warn:#e0a54a; --error:#c08ae6; --info:#4fb6e8; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1000px; margin:0 auto; padding:32px 20px 64px; }
+  header h1 { margin:0 0 4px; font-size:26px; letter-spacing:-.01em; }
+  header .sub { color:var(--muted); margin:0 0 18px; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px 24px; color:var(--muted); font-size:13px; margin-bottom:20px; }
+  .disclaimer { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--warn);
+    border-radius:8px; padding:14px 16px; font-size:13px; color:var(--muted); margin-bottom:24px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin-bottom:28px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .card .n { font-size:26px; font-weight:700; }
+  .card .l { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .finding { background:var(--card); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; margin-bottom:12px; border-left:4px solid var(--border); overflow-x:auto; }
+  .finding.pass { border-left-color:var(--pass); }
+  .finding.fail { border-left-color:var(--fail); }
+  .finding.warn { border-left-color:var(--warn); }
+  .finding.error { border-left-color:var(--error); }
+  .finding.info { border-left-color:var(--info); }
+  .fhead { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .badge { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; text-transform:uppercase; letter-spacing:.03em; }
+  .badge.pass{background:color-mix(in srgb,var(--pass) 18%,transparent);color:var(--pass);}
+  .badge.fail{background:color-mix(in srgb,var(--fail) 18%,transparent);color:var(--fail);}
+  .badge.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);}
+  .badge.error{background:color-mix(in srgb,var(--error) 18%,transparent);color:var(--error);}
+  .badge.info{background:color-mix(in srgb,var(--info) 18%,transparent);color:var(--info);}
+  .ftitle { font-weight:650; font-size:16px; }
+  .sev { font-size:12px; color:var(--muted); }
+  .finding dl { display:grid; grid-template-columns:110px 1fr; gap:4px 14px; margin:12px 0 0; font-size:14px; }
+  .finding dt { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; padding-top:2px; }
+  .finding dd { margin:0; }
+  .finding code { background:color-mix(in srgb,var(--fg) 8%,transparent); padding:1px 5px; border-radius:4px; font-size:13px; }
+  .lim { color:var(--muted); font-style:italic; }
+  footer { color:var(--muted); font-size:12px; margin-top:32px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tiaki — AWS Readiness Assessment</h1>
+    <p class="sub">Technical readiness for selected NZISM &amp; PSR information-security controls</p>
+  </header>
+  <div class="meta">
+    <span><strong>Account:</strong> 000000000000</span>
+    <span><strong>Region:</strong> ap-southeast-2</span>
+    <span><strong>Tool:</strong> tiaki 0.1.0</span>
+    <span><strong>Control catalog:</strong> nzism-psr-map-0.1.0</span>
+    <span><strong>Generated:</strong> 2026-07-19T09:00:00Z</span>
+  </div>
+  <div class="disclaimer">This is an AUTOMATED TECHNICAL READINESS ASSESSMENT for selected NZISM and PSR information-security controls. It is NOT a compliance certification. Automated checks cannot verify policies, staff practices, data classification, physical security, or legal compliance. Control mappings are indicative and versioned; interpret findings with a qualified assessor.</div>
+
+  <div class="cards">
+    <div class="card"><div class="n">2</div><div class="l">Passed</div></div>
+    <div class="card"><div class="n">4</div><div class="l">Failed</div></div>
+    <div class="card"><div class="n">0</div><div class="l">Warnings</div></div>
+    <div class="card"><div class="n">1</div><div class="l">Errors</div></div>
+    <div class="card"><div class="n">1</div><div class="l">Critical fails</div></div>
+    <div class="card"><div class="n">2</div><div class="l">High fails</div></div>
+  </div>
+
+  
+  <div class="finding fail">
+    <div class="fhead">
+      <span class="badge fail">FAIL</span>
+      <span class="ftitle">Root account has MFA enabled</span>
+      <span class="sev">· CRITICAL · Identity &amp; Access Management</span>
+    </div>
+    <dl>
+      <dt>Check</dt><dd><code>iam-root-mfa</code></dd>
+      <dt>Resource</dt><dd><code>account:000000000000</code></dd>
+      <dt>Evidence</dt><dd>IAM account summary reports AccountMFAEnabled=0 — no MFA device is registered on the root user.</dd>
+      <dt>Remediation</dt><dd>Sign in as root and register a hardware or virtual MFA device.</dd>
+      <dt>Controls</dt><dd>NZISM NZISM-16.6, PSR PSR-INFOSEC-4</dd>
+      <dt>Limitation</dt><dd class="lim">Detects only whether an MFA device is registered on the root user; it cannot verify the device is held securely.</dd>
+      
+    </dl>
+  </div>
+  
+  <div class="finding fail">
+    <div class="fhead">
+      <span class="badge fail">FAIL</span>
+      <span class="ftitle">Security groups do not expose sensitive ports</span>
+      <span class="sev">· HIGH · Network Security</span>
+    </div>
+    <dl>
+      <dt>Check</dt><dd><code>ec2-sg-open-sensitive-ports</code></dd>
+      <dt>Resource</dt><dd><code>security-group:sg-0abc123def</code></dd>
+      <dt>Evidence</dt><dd>Security group sg-0abc123def exposes [SSH/22] to 0.0.0.0/0 or ::/0.</dd>
+      <dt>Remediation</dt><dd>Restrict the ingress rule to specific trusted CIDRs, or front the service with a bastion / VPN.</dd>
+      <dt>Controls</dt><dd>NZISM NZISM-18.4, PSR PSR-INFOSEC-2</dd>
+      <dt>Limitation</dt><dd class="lim">Inspects security-group rules only; it cannot determine whether an instance is actually reachable.</dd>
+      
+    </dl>
+  </div>
+  
+  <div class="finding fail">
+    <div class="fhead">
+      <span class="badge fail">FAIL</span>
+      <span class="ftitle">S3 buckets block public access</span>
+      <span class="sev">· HIGH · Storage &amp; Encryption</span>
+    </div>
+    <dl>
+      <dt>Check</dt><dd><code>s3-public-access-block</code></dd>
+      <dt>Resource</dt><dd><code>s3://synthetic-public-assets</code></dd>
+      <dt>Evidence</dt><dd>No Public Access Block configuration is set on the bucket.</dd>
+      <dt>Remediation</dt><dd>Enable all four Block Public Access settings on the bucket or at the account level.</dd>
+      <dt>Controls</dt><dd>NZISM NZISM-18.1, PSR PSR-INFOSEC-1</dd>
+      <dt>Limitation</dt><dd class="lim">Evaluates the bucket-level Public Access Block only; it does not resolve effective exposure via policies/ACLs together.</dd>
+      
+    </dl>
+  </div>
+  
+  <div class="finding fail">
+    <div class="fhead">
+      <span class="badge fail">FAIL</span>
+      <span class="ftitle">IAM access keys are rotated within policy</span>
+      <span class="sev">· MEDIUM · Identity &amp; Access Management</span>
+    </div>
+    <dl>
+      <dt>Check</dt><dd><code>iam-access-key-age</code></dd>
+      <dt>Resource</dt><dd><code>iam-access-key:AKIAEXAMPLE (user ci-deployer)</code></dd>
+      <dt>Evidence</dt><dd>Active access key is 214 days old (threshold 90).</dd>
+      <dt>Remediation</dt><dd>Rotate the key: create a new key, update consumers, then deactivate and delete the old key.</dd>
+      <dt>Controls</dt><dd>NZISM NZISM-16.1, PSR PSR-INFOSEC-4</dd>
+      <dt>Limitation</dt><dd class="lim">Flags active keys older than 90 days by creation date only; it does not evaluate last-used time.</dd>
+      
+    </dl>
+  </div>
+  
+  <div class="finding error">
+    <div class="fhead">
+      <span class="badge error">ERROR</span>
+      <span class="ftitle">GuardDuty threat detection is enabled</span>
+      <span class="sev">· MEDIUM · Logging &amp; Threat Detection</span>
+    </div>
+    <dl>
+      <dt>Check</dt><dd><code>guardduty-enabled</code></dd>
+      <dt>Resource</dt><dd><code>account:000000000000 (ap-southeast-2)</code></dd>
+      <dt>Evidence</dt><dd>Access denied calling the AWS API — the scanning role is missing a required read-only permission.</dd>
+      <dt>Remediation</dt><dd>Grant the read-only permission listed in docs/iam-policy.json to the scanning role, then re-run.</dd>
+      <dt>Controls</dt><dd>NZISM NZISM-23.1, PSR PSR-GOV-5</dd>
+      <dt>Limitation</dt><dd class="lim">An errored check has NOT been assessed. It is neither a pass nor a fail; the control state is unknown.</dd>
+      
+    </dl>
+  </div>
+  
+  <div class="finding pass">
+    <div class="fhead">
+      <span class="badge pass">PASS</span>
+      <span class="ftitle">A multi-region CloudTrail trail is logging</span>
+      <span class="sev">· HIGH · Logging &amp; Threat Detection</span>
+    </div>
+    <dl>
+      <dt>Check</dt><dd><code>cloudtrail-multi-region</code></dd>
+      <dt>Resource</dt><dd><code>arn:aws:cloudtrail:ap-southeast-2:000000000000:trail/org-trail</code></dd>
+      <dt>Evidence</dt><dd>A multi-region trail is present and actively logging.</dd>
+      <dt>Remediation</dt><dd>No action required. Enable log file integrity validation if not already on.</dd>
+      <dt>Controls</dt><dd>NZISM NZISM-23.1, PSR PSR-INFOSEC-2</dd>
+      <dt>Limitation</dt><dd class="lim">Confirms a multi-region trail exists and is logging; it does not verify central delivery or data-event coverage.</dd>
+      
+    </dl>
+  </div>
+  
+  <div class="finding pass">
+    <div class="fhead">
+      <span class="badge pass">PASS</span>
+      <span class="ftitle">S3 buckets have default encryption enabled</span>
+      <span class="sev">· MEDIUM · Storage &amp; Encryption</span>
+    </div>
+    <dl>
+      <dt>Check</dt><dd><code>s3-default-encryption</code></dd>
+      <dt>Resource</dt><dd><code>s3://synthetic-app-data</code></dd>
+      <dt>Evidence</dt><dd>A default server-side encryption rule is configured on the bucket.</dd>
+      <dt>Remediation</dt><dd>No action required. Consider SSE-KMS with a customer-managed key for classified data.</dd>
+      <dt>Controls</dt><dd>NZISM NZISM-17.1, PSR PSR-INFOSEC-2</dd>
+      <dt>Limitation</dt><dd class="lim">Confirms a default encryption rule exists; it does not assess key strength or per-object overrides.</dd>
+      
+    </dl>
+  </div>
+  
+
+  <footer>
+    Generated by Tiaki · Readiness assessment, not compliance certification ·
+    Control mappings nzism-psr-map-0.1.0
+  </footer>
+</div>
+</body>
+</html>
