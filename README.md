@@ -117,12 +117,27 @@ setting was observed — not that the underlying control objective is fully met.
 
 ## Documentation
 
+Full documentation lives in [`docs/`](docs/index.md). Highlights:
+
+**Guides**
+- [Documentation index](docs/index.md) — start here
+- [Getting started](docs/getting-started.md) — install and run your first scan
+- [Usage & CLI reference](docs/usage.md) — every command, flag, exit code, and CI integration
+- [Configuration](docs/configuration.md) — credentials, profiles, regions, thresholds
+- [Interpreting reports](docs/interpreting-reports.md) — what PASS / FAIL / ERROR really mean
+
+**Reference**
 - [Architecture](docs/architecture.md) — design, data flow, and diagram
 - [Check reference](docs/checks.md) — every check, its logic, and its limitations
+- [Output schema](docs/output-schema.md) — the JSON report, field by field
+- [NZISM/PSR mapping](docs/nzism-psr-mapping.md) — control mappings and versioning
 - [IAM policy](docs/iam-policy.json) — least-privilege read-only permissions
-- [Roadmap](docs/roadmap.md) — planned checks and profiles
-- [Security policy](SECURITY.md) — responsible disclosure
+- [FAQ](docs/faq.md) · [Roadmap](docs/roadmap.md)
+
+**Project**
+- [Development](docs/development.md) · [Release process](docs/release.md)
 - [Contributing](CONTRIBUTING.md) — how to add a check
+- [Security policy](SECURITY.md) — responsible disclosure · [Support](SUPPORT.md) · [Maintainers](MAINTAINERS.md)
 
 ## Contributing
 
